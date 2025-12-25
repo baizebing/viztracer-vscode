@@ -28,7 +28,7 @@ function runVizViewer(pythonPath, reportPath, port)
         let m = null;
 
         if (message.includes('No module named vizviewer')) {
-            vscode.window.showErrorMessage("Please install vizviewer to view the report");
+            vscode.window.showErrorMessage("Please install vizviewer to view the report, or check your Python interpreter setting");
         } else if (m = regex.exec(message)) {
             let url = m[1];
             vscode.env.asExternalUri(vscode.Uri.parse(url)).then(
